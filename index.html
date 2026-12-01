@@ -1,0 +1,1015 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef3f5"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Castellano del Sur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow column styled like a long-distance bus ticket (pasaje); daily drill first, phrasebook and role-play behind tabs. */
+:root {
+  --bg: #eef3f5;
+  --paper: #ffffff;
+  --ink: #15233b;
+  --muted: #5a6a7e;
+  --line: #d3dde3;
+  --accent: #7b1e3c;
+  --accent-ink: #ffffff;
+  --glacier: #2c7a8a;
+  --ochre: #b9831f;
+  --ar: #4f8fc9;
+  --cl: #c8322a;
+  --good: #2f7d4f;
+  --warn: #b07114;
+  --bad: #b03a3a;
+  --chip-bg: #e4ecf0;
+  --shadow: 0 1px 0 rgba(21,35,59,.06), 0 6px 24px rgba(21,35,59,.07);
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1620; --paper: #16212d; --ink: #e5ecf0; --muted: #9aabbb; --line: #2a3a4a;
+    --accent: #e0789a; --accent-ink: #1a0d13; --glacier: #63b8c8; --ochre: #e0b052;
+    --ar: #7db4e6; --cl: #f0756c; --good: #6cc48f; --warn: #e5a54a; --bad: #ee7c7c;
+    --chip-bg: #213040; --shadow: 0 1px 0 rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1620; --paper: #16212d; --ink: #e5ecf0; --muted: #9aabbb; --line: #2a3a4a;
+  --accent: #e0789a; --accent-ink: #1a0d13; --glacier: #63b8c8; --ochre: #e0b052;
+  --ar: #7db4e6; --cl: #f0756c; --good: #6cc48f; --warn: #e5a54a; --bad: #ee7c7c;
+  --chip-bg: #213040; --shadow: 0 1px 0 rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 600px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 48px; display: flex; flex-direction: column; gap: 16px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--glacier); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; display: flex; flex-direction: column; gap: 10px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand h1 { font-family: var(--display); font-weight: 800; font-size: 1.9rem; letter-spacing: .01em; line-height: 1; text-transform: uppercase; }
+.brand h1 span { color: var(--accent); }
+.who { font-size: .85rem; color: var(--muted); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--chip-bg); border-radius: 10px; padding: 3px; gap: 3px; }
+.tabs button { border: 0; background: transparent; padding: 8px 4px; border-radius: 8px; font-weight: 600; font-size: .9rem; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+
+.ticket { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); position: relative; }
+.ticket .stub { padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: end; }
+.ticket .perf { height: 0; border-top: 2px dashed var(--line); margin: 0 14px; position: relative; }
+.ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+.ticket .perf::before { left: -24px; } .ticket .perf::after { right: -24px; }
+.label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.route { font-family: var(--display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; line-height: 1.05; }
+.route .arrow { color: var(--accent); }
+.big { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: .9; font-variant-numeric: tabular-nums; text-align: right; }
+.big small { display: block; font-family: var(--body); font-size: .7rem; letter-spacing: .12em; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.days { display: flex; gap: 4px; flex-wrap: wrap; padding: 12px 18px 14px; }
+.days i { width: 14px; height: 14px; border-radius: 3px; background: var(--chip-bg); display: block; }
+.days i.done { background: var(--glacier); }
+.days i.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 18px 14px; }
+.stats div { display: flex; flex-direction: column; }
+.stats b { font-family: var(--display); font-size: 1.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.card { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 300px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--chip-bg); color: var(--muted); white-space: nowrap; }
+.chip.ar { color: var(--ar); box-shadow: inset 0 0 0 1.5px var(--ar); background: transparent; }
+.chip.cl { color: var(--cl); box-shadow: inset 0 0 0 1.5px var(--cl); background: transparent; }
+.chip.new { background: var(--accent); color: var(--accent-ink); }
+.chip.hear { color: var(--glacier); }
+.chip.review { background: var(--glacier); color: var(--paper); }
+.instr { font-size: .95rem; color: var(--muted); max-width: 46ch; }
+.hint { font-size: 1.3rem; font-weight: 600; color: var(--glacier); letter-spacing: .02em; overflow-wrap: anywhere; }
+.progress { height: 4px; background: var(--chip-bg); border-radius: 2px; overflow: hidden; }
+.progress div { height: 100%; background: var(--accent); transition: width .25s; }
+.prompt-kind { font-size: .85rem; color: var(--muted); }
+.phrase { font-size: 1.65rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.phrase.en { font-weight: 500; }
+.answer { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.answer .es { font-size: 1.4rem; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+.answer .tr { font-size: 1.05rem; }
+.note { font-size: .92rem; color: var(--muted); background: var(--chip-bg); border-radius: 8px; padding: 10px 12px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.btn { border: 0; border-radius: 10px; padding: 12px 16px; font-weight: 600; background: var(--chip-bg); color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.small { padding: 7px 12px; font-size: .88rem; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.play { border: 0; background: transparent; color: var(--glacier); font-weight: 700; display: inline-flex; gap: 6px; align-items: center; padding: 6px 2px; }
+.play svg { width: 20px; height: 20px; fill: currentColor; }
+.grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grades button { border: 0; border-radius: 10px; padding: 12px 6px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--chip-bg); }
+.grades button small { font-weight: 500; font-size: .72rem; color: var(--muted); }
+.grades .again { color: var(--bad); } .grades .hard { color: var(--warn); } .grades .good { color: var(--good); }
+.kbd { font-size: .75rem; color: var(--muted); }
+.done-card { text-align: left; }
+.done-card h2 { font-family: var(--display); font-weight: 800; font-size: 2rem; text-transform: uppercase; line-height: 1; }
+
+.search { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; }
+.filter { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.filter button { border: 0; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--chip-bg); font-size: .85rem; font-weight: 600; color: var(--muted); }
+.filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.list { display: flex; flex-direction: column; background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); }
+.item { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.item:last-child { border-bottom: 0; }
+.item .es { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.item .en { color: var(--muted); font-size: .93rem; grid-column: 1; min-width: 0; }
+.item .side { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.item .nt { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); margin-top: 4px; }
+.cat-h { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .02em; padding: 14px 16px 4px; border-bottom: 1px solid var(--line); }
+.mastery { width: 34px; height: 5px; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
+.mastery div { height: 100%; background: var(--glacier); }
+details.guide { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); padding: 4px 16px; }
+details.guide summary { font-weight: 700; padding: 10px 0; cursor: pointer; }
+details.guide > div { padding-bottom: 14px; display: flex; flex-direction: column; gap: 10px; font-size: .95rem; max-width: 65ch; }
+details.guide p { margin: 0; }
+.tbl-wrap { overflow-x: auto; }
+table.tbl { border-collapse: collapse; font-size: .9rem; min-width: 100%; }
+table.tbl td, table.tbl th { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.tbl th { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.scen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.scen button { text-align: left; border: 0; background: var(--paper); box-shadow: var(--shadow); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.scen button b { font-size: .95rem; }
+.scen button span { font-size: .8rem; color: var(--muted); }
+@media (max-width: 420px) { .scen { grid-template-columns: 1fr; } }
+.chat { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 88%; padding: 10px 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.msg.them { background: var(--chip-bg); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg.me { background: var(--accent); color: var(--accent-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg .t { font-size: .85rem; color: var(--muted); }
+.fix { font-size: .85rem; color: var(--warn); align-self: flex-end; max-width: 88%; text-align: right; }
+.composer { display: flex; gap: 8px; align-items: flex-end; }
+.composer textarea { flex: 1; min-width: 0; resize: none; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; min-height: 46px; }
+.mic[aria-pressed="true"] { background: var(--bad); color: #fff; }
+.typing { font-size: .85rem; color: var(--muted); }
+
+.settings { background: var(--paper); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: .92rem; }
+.field .hint { font-size: .85rem; color: var(--muted); }
+.field input, .field select { padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.seg button { border: 0; padding: 10px; border-radius: 10px; background: var(--chip-bg); font-weight: 600; text-align: left; display: flex; flex-direction: column; }
+.seg button small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.seg button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--paper); }
+.sync { font-size: .82rem; color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .9rem; z-index: 20; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Castellano <span>del Sur</span></h1>
+      <div class="who" id="who"></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-hoy" aria-selected="true" data-view="hoy">Hoy</button>
+      <button role="tab" id="tab-frases" aria-selected="false" data-view="frases">Frases</button>
+      <button role="tab" id="tab-charla" aria-selected="false" data-view="charla">Charla</button>
+      <button role="tab" id="tab-ajustes" aria-selected="false" data-view="ajustes">Ajustes</button>
+    </nav>
+  </header>
+
+  <main id="view-hoy" class="view">
+    <section class="ticket" aria-label="Trip countdown">
+      <div class="stub">
+        <div>
+          <div class="label">Pasaje · Ida</div>
+          <div class="route">Patagonia <span class="arrow">→</span> Lake District <span class="arrow">→</span> Valparaíso</div>
+        </div>
+        <div class="big" id="countdown">21<small>días</small></div>
+      </div>
+      <div class="perf"></div>
+      <div class="days" id="days" aria-label="Days practised before the trip"></div>
+      <div class="stats">
+        <div><span class="label">Racha</span><b id="st-streak">0</b></div>
+        <div><span class="label">Aprendidas</span><b id="st-learned">0</b></div>
+        <div><span class="label">Vistas</span><b id="st-seen">0</b></div>
+      </div>
+    </section>
+    <section id="drill" aria-live="polite" style="margin-top:16px"></section>
+  </main>
+
+  <main id="view-frases" class="view" hidden>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <details class="guide">
+        <summary>Know before you go: how they actually speak</summary>
+        <div>
+          <p><strong>Chileans are fast and drop their s's.</strong> "¿Cómo estás?" comes out as "¿cómo 'tái?", and "pues" shrinks to "po" on the end of everything: sí po, ya po, no po. "Ya" on its own means OK. Don't be shy about asking for más lento.</p>
+          <p><strong>Casual Chilean has its own endings,</strong> and Argentina uses vos instead of tú. Usted works everywhere and is what you'll hear in shops and hotels in Chile.</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <tr><th>English</th><th>Textbook (tú)</th><th>Chile (casual)</th><th>Argentina (vos)</th></tr>
+            <tr><td>you are</td><td>eres</td><td>erís</td><td>sos</td></tr>
+            <tr><td>you have</td><td>tienes</td><td>tenís</td><td>tenés</td></tr>
+            <tr><td>you want</td><td>quieres</td><td>querís</td><td>querés</td></tr>
+            <tr><td>you are (state)</td><td>estás</td><td>estái</td><td>estás</td></tr>
+            <tr><td>you understand</td><td>entiendes</td><td>entendís (slang: cachái)</td><td>entendés</td></tr>
+          </table></div>
+          <p><strong>Same thing, different word.</strong> Rent: arrendar in Chile, alquilar in Argentina. Petrol: bencina vs nafta. A colectivo is a shared taxi in Chile but a city bus in Argentina. A micro is a city bus in Chile but a long-distance coach in Argentina.</p>
+          <p><strong>Crossing the border into Chile,</strong> declare all fruit, vegetables, meat, dairy and honey on the form for the SAG (Chile's agriculture inspectors), or eat them first. The inspector decides what you can keep, and undeclared items can be fined.</p>
+          <p><strong>Money slang.</strong> Una luca is 1,000 pesos in both countries. Chilean prices run into thousands, so "cinco lucas" is 5,000 CLP.</p>
+          <p><strong>In Argentina,</strong> ll and y often sound like "sh": calle is "ca-she". Don't bring up the Falklands (las Malvinas): feelings run especially high in Patagonia.</p>
+          <p><strong>Emergency numbers.</strong> Argentina: 911 police, 107 ambulance. Chile: 131 ambulance, 133 Carabineros (police).</p>
+        </div>
+      </details>
+      <input class="search" id="q" type="search" placeholder="Search in English or Spanish" autocomplete="off">
+      <div class="filter" id="cats" role="group" aria-label="Filter by situation"></div>
+      <div class="list" id="book"></div>
+    </div>
+  </main>
+
+  <main id="view-charla" class="view" hidden>
+    <div style="display:flex;flex-direction:column;gap:12px" id="charla"></div>
+  </main>
+
+  <main id="view-ajustes" class="view" hidden>
+    <div class="settings" id="settings"></div>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const P = [
+// id, cat, region, level, dir (s=say, h=hear), Spanish, English, note, place (pat, lagos, valpo)
+["b1","basics","both",1,"s","Hola, ¿qué tal?","Hi, how's it going?",""],
+["b2","basics","both",1,"s","Buenos días","Good morning","Argentines often shorten it to buen día."],
+["b3","basics","both",1,"s","Disculpe, ¿me puede ayudar?","Excuse me, can you help me?","Usted form. Polite with anyone, safe in both countries."],
+["b4","basics","both",1,"s","Hablo un poco de español","I speak a little Spanish","People slow down when they hear it."],
+["b5","basics","both",1,"s","Perdón, no entendí. ¿Me lo repite más lento?","Sorry, I didn't catch that. Can you say it again more slowly?","Chileans speak fast and swallow their s's. You'll use this a lot."],
+["b6","basics","both",1,"s","Más despacio, por favor","Slower, please",""],
+["b7","basics","both",1,"s","¿Cómo se dice … en español?","How do you say … in Spanish?",""],
+["b8","basics","both",1,"s","¿Dónde está el baño?","Where's the toilet?",""],
+["b9","basics","both",1,"s","Con permiso","Excuse me (squeezing past)","Use when getting past people. Disculpe is for getting attention."],
+["b10","basics","CL",1,"h","Ya, po","OK, sure","In Chile ya means OK. Po (from pues) goes on the end of everything: sí po, no po, ya po."],
+["b11","basics","AR",1,"h","Dale","OK / sure / let's do it","Argentina's all-purpose yes. Chileans say it too."],
+["b12","basics","both",1,"s","Gracias, muy amable","Thanks, that's very kind",""],
+["b13","basics","CL",1,"h","¡Que le vaya bien!","All the best! (on parting)","Chileans say this every time you leave a shop. Reply: igualmente (likewise)."],
+["b14","basics","both",1,"s","¿Habla inglés?","Do you speak English?","Outside Santiago and the big tour hubs, often not much."],
+["b15","basics","AR",2,"s","Disculpá, ¿me podés ayudar?","Excuse me, can you help me? (Argentine, friendly)","Vos form: disculpá, podés. What Argentines use with each other."],
+
+["c1","food","AR",1,"s","Un cortado y dos medialunas, por favor","An espresso with a dash of milk and two small sweet croissants, please","The classic Argentine breakfast. Cortado = espresso cut with a little milk. Medialunas (half-moons) are smaller and sweeter than a croissant; de manteca are the buttery ones.","pat"],
+["c2","food","CL",2,"s","¿Es café de grano?","Is it real coffee (not instant)?","In Chile, asking for just 'un café' can get you a jar of instant coffee and hot water. Ask, or order an espresso or a cortado (espresso with a dash of milk)."],
+["c3","food","CL",1,"h","¿Para servir o para llevar?","For here or to take away?","Para servir means to eat in."],
+["c4","food","both",1,"s","Para llevar, por favor","To take away, please",""],
+["c5","food","both",1,"s","¿Tiene palta?","Do you have avocado?","Palta = avocado, never aguacate, in both countries. Chileans put it on everything."],
+["c6","food","CL",1,"s","Un completo italiano, por favor","A loaded hot dog with tomato, avocado and mayo, please","Completo = Chile's loaded hot dog. Italiano because the toppings are the colours of the Italian flag: red tomato, green avocado, white mayo."],
+["c7","food","CL",1,"s","Dos empanadas de pino, por favor","Two beef-and-onion pasties, please","Empanada = a baked or fried pasty. De pino: minced beef, onion, egg and an olive (watch for the stone). Al horno = baked, frita = fried."],
+["c8","food","CL",2,"s","Un pastel de choclo","A sweetcorn and beef bake","Chilean summer dish, like a cottage pie with a sweetcorn topping. Choclo = sweetcorn in both countries."],
+["c9","food","CL",2,"s","Un trozo de kuchen de frambuesa","A slice of raspberry cake, please","Kuchen = German-style fruit cake or tart. German settlers shaped the Lake District, and kuchen signs are everywhere around Puerto Varas and Frutillar.","lagos"],
+["c10","food","CL",2,"h","Curanto","Chiloé's pit-cooked feast","Curanto: shellfish, meat, potatoes and dumplings steamed in a pit in the ground. Huge. Share one.","lagos"],
+["c11","food","CL",3,"s","Una chorrillana para compartir","A plate of loaded chips with beef, onions and fried eggs, to share","Chorrillana: Valparaíso's classic bar food.","valpo"],
+["c12","food","CL",2,"s","¿Tiene centolla?","Do you have king crab?","Centolla = southern king crab, a speciality around Puerto Natales and Punta Arenas.","pat"],
+["c13","food","CL",2,"h","Mote con huesillo","Peach nectar with wheat and a dried peach","Mote con huesillo: sold from street carts in summer. Sweet and very Chilean.","valpo"],
+["c14","food","CL",2,"h","¿Vamos a tomar once?","Shall we have afternoon tea?","Once (literally 'eleven') is Chile's teatime meal: bread, avocado (palta), ham, cheese and tea, any time from late afternoon into the evening."],
+["c15","food","AR",2,"h","¿Querés unos mates?","Do you want to share some mate tea?","Mate = a bitter herbal tea drunk through a metal straw from a shared gourd. Accept if offered. Hand it back each time, and only say gracias (thanks) when you've had enough: it means 'no more for me'.","pat"],
+["c16","food","both",1,"s","Soy vegetariano / vegetariana","I'm vegetarian","Expect some surprise in Patagonia, which runs on lamb."],
+["c17","food","both",1,"s","Tengo alergia al maní y a los frutos secos","I'm allergic to peanuts and tree nuts","Maní = peanuts in both countries. Frutos secos covers tree nuts and can include dried fruit."],
+["c18","food","both",1,"s","¿Qué me recomienda?","What do you recommend?","In Argentina, friendlier: ¿qué me recomendás?"],
+["c19","food","both",1,"s","Agua sin gas, por favor","Still water, please","Con gas = sparkling."],
+["c20","food","both",1,"h","¿Algo más?","Anything else?",""],
+["c21","food","both",1,"s","Nada más, gracias","That's all, thanks",""],
+["c22","food","both",2,"s","Un jugo natural de frutilla","A fresh strawberry juice, please","Frutilla, not fresa, in both countries. Natural means freshly made, not from a carton."],
+
+["r1","resto","both",1,"s","Una mesa para dos, por favor","A table for two, please",""],
+["r2","resto","both",1,"s","¿Nos trae la carta?","Could you bring us the menu?","La carta is the menu. El menú usually means the set lunch."],
+["r3","resto","CL",1,"s","¿Cuál es el menú del día?","What's the set lunch today?","Chilean set lunches (menú, or colación) are the best-value meal of the day."],
+["r5","resto","both",1,"s","A punto, por favor","Medium, please","Chile: a la inglesa (rare), a punto (medium), tres cuartos (medium-well), bien cocido (well done). Argentina: jugoso (rare to medium-rare), a punto, bien cocido."],
+["r6","resto","both",2,"h","Cordero al palo","Lamb roasted on a spit over an open fire","Patagonia's signature meal. Argentines call it cordero al asador.","pat"],
+["r7","resto","both",2,"s","¿Alcanza para dos?","Is it enough for two?","Portions are often big. Ask before ordering two mains."],
+["r8","resto","CL",1,"s","Una botella de Carménère, por favor","A bottle of Carménère (Chilean red), please","Carménère is Chile's signature red grape. In Argentina, order Malbec."],
+["r9","resto","AR",1,"s","Una botella de Malbec, por favor","A bottle of Malbec (Argentine red), please","","pat"],
+["r10","resto","CL",1,"s","Dos pisco sour, por favor","Two pisco sours (grape-brandy cocktails), please","Pisco = grape brandy, shaken with lime, sugar and egg white. Chile's national drink, and a touchy subject with Peru."],
+["r11","resto","both",1,"s","La cuenta, por favor","The bill, please","They won't bring it until you ask. Lingering is normal."],
+["r12","resto","CL",1,"h","¿Desea incluir la propina?","Would you like to add the tip?","Chilean bills show a propina sugerida (suggested tip) of 10%. Voluntary but expected. In Argentina leave about 10% in cash."],
+["r13","resto","AR",2,"h","El cubierto","The cover charge","Cubierto: a per-person charge on Argentine bills for bread and service. Not a tip."],
+["r14","resto","both",1,"s","Estaba riquísimo","It was delicious","Rico is the word for tasty food."],
+["r15","resto","both",1,"h","¿Para tomar?","Anything to drink?","Tomar = to drink here."],
+["r16","resto","both",2,"h","¿Ya saben lo que van a pedir?","Do you know what you'd like?",""],
+["r17","resto","both",2,"s","¿Tienen opciones sin gluten?","Do you have gluten-free options?","In Argentina look for the label sin TACC (free of wheat, oats, barley and rye)."],
+["r18","resto","CL",3,"h","Un terremoto","An 'earthquake' (a strong wine cocktail)","Sweet pipeño (young, rustic Chilean wine) with pineapple ice cream. The second one is called a réplica (aftershock).","valpo"],
+
+["p1","money","both",1,"s","¿Cuánto cuesta?","How much is it?","Also heard: ¿cuánto vale? in Chile, ¿cuánto sale? in Argentina."],
+["p2","money","both",1,"s","¿Puedo pagar con tarjeta?","Can I pay by card?",""],
+["p3","money","both",1,"h","¿Efectivo o tarjeta?","Cash or card?",""],
+["p4","money","CL",1,"h","¿Débito o crédito?","Debit or credit?","Chilean card machines ask this. For a foreign card, crédito usually works."],
+["p5","money","both",2,"h","¿En cuántas cuotas?","In how many instalments?","Both countries offer to split card payments. Answer: en una (in one), or sin cuotas (no instalments)."],
+["p6","money","both",2,"s","Sin cuotas, gracias","No instalments, thanks","Usual in Chile. In Argentina you'll also hear en un pago (in one payment)."],
+["p7","money","both",1,"s","¿Tiene cambio?","Do you have change?","Small notes run short, especially in Argentina. Break big ones at supermarkets."],
+["p8","money","CL",2,"h","¿Tiene sencillo?","Do you have small change?","Sencillo = coins and small notes in Chile."],
+["p9","money","both",2,"h","Son cinco lucas","That's five thousand pesos","Una luca = 1,000 pesos. Chilean prices run into thousands, so you'll hear lucas constantly. Argentines say it too."],
+["p10","money","CL",2,"h","¿Necesita boleta?","Do you need a receipt?","Usually: no, gracias."],
+["p11","money","CL",2,"h","¿Desea donar su vuelto?","Would you like to donate your change?","Chilean supermarket checkouts ask this. Vuelto = change."],
+["p12","money","both",1,"s","¿Dónde hay un cajero?","Where's a cashpoint?","Fees are high in Argentina. Check the current best way to get pesos before you go."],
+["p13","money","AR",2,"s","¿Hay descuento pagando en efectivo?","Is there a discount for cash?","Common in Argentina, especially at hotels and tour agencies in El Calafate and El Chaltén.","pat"],
+["p14","money","both",2,"s","Quédese con el vuelto","Keep the change",""],
+["p15","money","both",2,"s","Invito yo","It's on me",""],
+
+["t1","transport","both",1,"s","¿Cómo llego a…?","How do I get to…?",""],
+["t2","transport","both",1,"s","¿Está lejos? ¿Se puede ir caminando?","Is it far? Can you walk there?",""],
+["t3","transport","both",1,"h","Está a dos cuadras","It's two blocks away","Distances are given in cuadras (blocks)."],
+["t4","transport","both",2,"h","Doble a la derecha y siga derecho","Turn right and keep going straight","Derecha = right, derecho = straight on. Easy to mix up."],
+["t5","transport","both",1,"s","Un pasaje a Puerto Natales para mañana","A ticket to Puerto Natales for tomorrow","Pasaje = ticket in both countries.","pat"],
+["t6","transport","both",1,"s","¿A qué hora sale el bus?","What time does the bus leave?",""],
+["t7","transport","both",2,"s","¿De qué andén sale?","Which bay does it leave from?","Andén = platform or bay at a bus terminal."],
+["t8","transport","both",2,"h","¿Cama o semicama?","Sleeper or semi-sleeper seat?","Cama (sleeper) in Argentina, salón cama in Chile: a wide seat that reclines a long way. Neither lies fully flat. Worth it on long overnight trips."],
+["t9","transport","CL",1,"h","¿Lleva frutas, verduras o productos de origen animal?","Are you carrying fruit, vegetables or animal products?","Crossing into Chile, the SAG (Chile's agriculture inspectors) checks every bag. Declare all food on the form or eat it first.","pat"],
+["t10","transport","CL",2,"s","Sí, tengo comida para declarar","Yes, I have food to declare","Declare everything. The SAG inspector decides what you can keep; banned items are confiscated. Undeclared items can be fined.","pat"],
+["t14","transport","CL",2,"s","¿A qué hora sale la barcaza a Chiloé?","What time does the ferry to Chiloé leave?","Barcaza = car ferry. The Chiloé crossing takes about half an hour.","lagos"],
+["t15","transport","CL",2,"s","¿Este ascensor sube al cerro Alegre?","Does this funicular go up to Cerro Alegre (Alegre Hill)?","Valparaíso's hillside funiculars are called ascensores. Cerro = hill.","valpo"],
+["t16","transport","CL",2,"s","¿Este colectivo va al centro?","Does this shared taxi go to the town centre?","In Chile a colectivo is a shared taxi on a fixed route, paid per seat. In Argentina it means a city bus."],
+["t17","transport","CL",2,"s","¿Dónde compro la tarjeta Bip?","Where do I buy a Bip card?","Santiago's metro and bus card. Sold at metro stations.","valpo"],
+["t18","transport","CL",2,"h","¿Esta micro pasa por la plaza?","Does this bus go past the square?","Micro = city bus in Chile. In Argentina it means a long-distance coach."],
+["t19","transport","both",1,"s","¿Me lleva al aeropuerto? ¿Cuánto sería?","Can you take me to the airport? How much would it be?","Uber and Cabify work in the big cities."],
+["t20","transport","both",2,"s","A la esquina de … y …, por favor","To the corner of … and …, please","Give taxis a corner, not a street number."],
+["t21","transport","both",1,"s","¿Dónde está la parada?","Where's the stop?",""],
+["t22","transport","both",1,"s","Me bajo en la próxima","I'm getting off at the next stop",""],
+["t23","transport","both",1,"s","Me perdí","I'm lost",""],
+["t24","transport","CL",3,"h","Hay mucho taco","There's a lot of traffic","Taco = traffic jam in Chile.","valpo"],
+["d1","driving","CL",1,"s","Vengo a retirar el auto. La reserva está a nombre de…","I'm here to collect the car. The booking is under…","Retirar = to collect. Have your licence, passport and the card you booked with.","lagos"],
+["d2","driving","both",2,"s","Tiene un rayón acá. ¿Lo puede anotar?","There's a scratch here. Can you note it down?","Walk round the car before you drive off and take photos. Abolladura = dent.","lagos"],
+["d3","driving","CL",2,"s","¿Hay que devolverlo con el estanque lleno?","Do we have to return it with a full tank?","Estanque = fuel tank in Chile.","lagos"],
+["d4","driving","CL",2,"s","¿El auto tiene TAG?","Does the car have an electronic toll tag?","TAG = the little electronic toll device on the windscreen. Santiago's motorways are electronic-toll only. Rentals usually include one.","valpo"],
+["d5","driving","both",2,"s","¿Dónde se devuelve el auto?","Where do we drop the car off?",""],
+["d6","driving","CL",2,"s","¿Dónde hay una bencinera?","Where's a petrol station?","Petrol is bencina in Chile, nafta in Argentina. Fill up when you can: stations thin out in the south.","lagos"],
+["d7","driving","CL",1,"h","¿De 93, 95 o 97?","Which grade: 93, 95 or 97?","Chilean petrol is sold by octane. Attendants fill up for you; a few hundred pesos tip is normal.","lagos"],
+["d8","driving","CL",1,"s","Lleno con 95, por favor","Fill it up with 95, please","","lagos"],
+["d9","driving","both",1,"s","¿Dónde podemos estacionar?","Where can we park?",""],
+["d10","driving","CL",2,"h","Hay un peaje más adelante","There's a toll ahead","Ruta 5 (Chile's main north-south highway) still has staffed toll booths. Carry cash pesos; some take cards."],
+["d11","driving","both",2,"s","Se nos pinchó un neumático","We've got a flat tyre","Rueda (wheel) also works. Check the spare before long gravel stretches."],
+["d12","driving","CL",2,"h","Ceda el paso","Give way","On road signs. Pare = stop."],
+
+["h1","stay","both",1,"s","Tengo una reserva a nombre de…","I have a reservation under the name…",""],
+["h10","stay","both",1,"s","Reservamos por internet. Acá está la confirmación.","We booked online. Here's the confirmation.","Have it on your phone. Acá (here) in both countries; aquí also works."],
+["h11","stay","both",1,"s","Ya está pagado","It's already paid for","Check before you go which bookings are prepaid. Some Argentine places ask you to settle in cash on arrival."],
+["h12","stay","both",1,"s","¿A qué hora es el check-in?","What time is check-in?","They say check-in and check-out too."],
+["h13","stay","both",2,"s","Vamos a llegar tarde, como a las diez de la noche","We'll arrive late, around ten at night","Small places lock up. Message ahead."],
+["h14","stay","both",1,"s","¿Me manda la ubicación por WhatsApp?","Can you send me the location on WhatsApp?","Hosts in both countries run everything through WhatsApp. Expect voice notes."],
+["h15","stay","both",2,"s","No encontramos la cabaña","We can't find the cabin","Rural addresses are vague. Ask for a pin.","lagos"],
+["h16","stay","both",2,"s","¿Dónde retiramos las llaves?","Where do we pick up the keys?",""],
+["h17","stay","both",2,"s","¿Cómo se prende el calefón?","How do you light the gas water heater?","Calefón = gas water heater, in both countries. If there's no hot water, this is usually why."],
+["h18","stay","both",2,"s","¿Cómo funciona la estufa a leña?","How does the wood-burning stove work?","The usual heating in Patagonian and Lake District cabins.","lagos"],
+["h19","stay","both",1,"s","¿A qué hora hay que dejar la habitación?","What time do we need to check out?","For a cabin: dejar la cabaña."],
+["h20","stay","both",1,"s","Tenemos una reserva para la excursión de las nueve","We have a booking for the nine o'clock tour",""],
+["h21","stay","both",1,"s","¿Dónde es el punto de encuentro?","Where's the meeting point?",""],
+["h22","stay","CL",2,"s","Tenemos la entrada al parque en el celular","We have the park ticket on our phone","Torres del Paine tickets are bought online before you arrive. Rangers check them at the gate.","pat"],
+["h23","stay","CL",1,"s","Tenemos reserva en el refugio para esta noche","We have a booking at the mountain lodge tonight","Refugio = a mountain lodge with dorm beds and meals.","pat"],
+["h2","stay","both",1,"s","¿Está incluido el desayuno?","Is breakfast included?",""],
+["h3","stay","both",2,"s","¿Puedo dejar las maletas hasta la tarde?","Can I leave the bags until the afternoon?","Maleta in Chile, valija in Argentina."],
+["h4","stay","both",1,"s","¿Cuál es la clave del wifi?","What's the wifi password?",""],
+["h5","stay","both",2,"s","No hay agua caliente","There's no hot water",""],
+["h6","stay","both",2,"s","¿Hay calefacción?","Is there heating?","Patagonia and the Lake District get cold at night, even in summer."],
+["h8","stay","CL",3,"h","¿Me muestra su pasaporte y la tarjeta de turismo?","Could you show me your passport and tourist card?","The tourist card is the slip or digital record you get from the PDI (Chilean immigration police) at the border; keep it. Hotels registered for it waive the 19% IVA (VAT) for foreign tourists paying in dollars or by foreign card, and they need to copy both."],
+["h9","stay","both",1,"h","Pasaporte, por favor","Passport, please",""],
+
+["k1","outdoors","both",1,"s","¿Está abierto el sendero?","Is the trail open?","","pat"],
+["k2","outdoors","both",1,"s","¿Cuántas horas son hasta el mirador?","How many hours to the viewpoint?","Mirador = viewpoint. Signs show hours and often km; locals quote times.","pat"],
+["k4","outdoors","AR",2,"s","¿Se puede tomar agua del arroyo?","Can you drink water from the stream?","Around El Chaltén the streams are usually drinkable. Ask anyway.","pat"],
+["k5","outdoors","both",1,"h","Hay mucho viento","It's very windy","Patagonian gusts can knock you over on exposed ridges.","pat"],
+["k6","outdoors","both",2,"h","Pregúntele al guardaparque","Ask the ranger","Guardaparque = park ranger.","pat"],
+["k7","outdoors","AR",2,"s","¿Cuánto sale la excursión al glaciar?","How much is the glacier trip?","Perito Moreno, from El Calafate.","pat"],
+["k8","outdoors","both",1,"s","¿Qué tal el clima mañana?","What's the weather like tomorrow?",""],
+["k9","outdoors","both",1,"h","Va a llover","It's going to rain","The Lake District is green for a reason. Pack a waterproof.","lagos"],
+["k10","outdoors","CL",2,"h","Hace harto frío","It's really cold","Harto = very or a lot, in Chile."],
+["k11","outdoors","both",1,"s","¿Nos puede sacar una foto?","Could you take a photo of us?",""],
+["k12","outdoors","both",2,"h","Prohibido hacer fuego","Fires are forbidden","Taken very seriously: tourists have started huge fires in Torres del Paine.","pat"],
+["k13","outdoors","both",1,"s","Estoy muerto / muerta","I'm knackered","Literally 'I'm dead'. Fine to say."],
+["k14","outdoors","both",2,"s","¿Hay que ir con guía?","Do you have to go with a guide?","Climbing Volcán Villarrica from Pucón requires a licensed guide.","lagos"],
+["k15","outdoors","CL",3,"h","Si hay mal tiempo, se suspende la subida","If the weather's bad, the climb is cancelled","What the Villarrica tour agency will tell you. Leave spare days.","lagos"],
+["k16","outdoors","CL",2,"s","¿A qué hora cierran las termas?","What time do the hot springs close?","Termas = hot springs. Plenty around Pucón.","lagos"],
+["k17","outdoors","CL",2,"s","¿Dónde se arriendan kayaks?","Where can you rent kayaks?","","lagos"],
+["k18","outdoors","both",2,"s","¿De dónde sale el transfer?","Where does the shuttle leave from?",""],
+
+["s1","shop","both",1,"s","Solo estoy mirando, gracias","I'm just looking, thanks",""],
+["s2","shop","both",1,"s","¿Cuánto es todo?","How much is it all together?",""],
+["s3","shop","both",2,"s","¿Tiene bloqueador solar?","Do you have sunscreen?","The Patagonian sun burns fast. Bloqueador in Chile, protector solar in Argentina."],
+["s4","shop","both",2,"s","Quisiera un chip para el celular, por favor","I'd like a SIM card for my phone, please","Chip = SIM, celular = mobile."],
+["s5","shop","CL",2,"s","¿Lo tiene en otra talla?","Do you have it in another size?","Talla in Chile, talle in Argentina."],
+
+["m1","people","both",1,"s","Somos de Londres","We're from London",""],
+["m2","people","both",1,"s","Estamos de vacaciones por tres semanas","We're on holiday for three weeks",""],
+["m3","people","both",1,"s","Es nuestra primera vez en Chile","It's our first time in Chile",""],
+["m4","people","both",1,"h","¿De dónde son?","Where are you (both) from?",""],
+["m5","people","CL",1,"h","¿Cómo estái?","How are you?","Chilean casual: estái, querís, tenís. Recognise it before you copy it."],
+["m6","people","CL",1,"h","¿Cachái?","You know? / Get it?","Chile's verbal tic, from cachar (to get it)."],
+["m7","people","AR",1,"h","¿Cómo andás?","How are you doing?","Argentine greeting. Answer: bien, ¿y vos?"],
+["m8","people","AR",1,"s","Bien, ¿y vos?","Good, and you?","Vos is the Argentine you."],
+["m9","people","both",1,"s","Mucho gusto","Nice to meet you","One kiss on the right cheek is normal between women, and between men and women, in both countries. Chilean men shake hands; Argentine men who know each other often kiss too."],
+["m10","people","both",1,"s","Ella es mi pareja / Él es mi pareja","This is my partner",""],
+["m11","people","both",2,"s","¿Qué nos recomienda para hacer esta noche?","What do you recommend we do tonight?","Dinner rarely starts before 21:00."],
+["m12","people","both",1,"s","¡Salud!","Cheers!","Make eye contact when you clink."],
+["m13","people","both",1,"s","¡Qué lindo!","How lovely!","Lindo is the everyday word for nice or pretty."],
+["m14","people","both",2,"s","Nos encantó la Patagonia","We loved Patagonia","Swap in any place: nos encantó Valparaíso."],
+["m15","people","CL",2,"h","¿Y en qué trabajái?","And what do you do for work?","Chilean casual -ái ending."],
+["m16","people","both",2,"s","Fue un gusto","It was a pleasure (when leaving)",""],
+
+["e1","help","both",1,"s","¡Ayuda!","Help!",""],
+["e2","help","both",1,"s","Perdí mi pasaporte","I've lost my passport",""],
+["e3","help","both",2,"s","Me robaron el celular","My phone's been stolen","Phone snatching is common in Santiago and Valparaíso. Keep it off café tables."],
+["e4","help","both",2,"s","¿Es seguro caminar por acá de noche?","Is it safe to walk around here at night?","Worth asking in Valparaíso, where some streets change fast.","valpo"],
+["e5","help","both",1,"s","Necesito un médico","I need a doctor",""],
+["e6","help","both",2,"s","¿Dónde hay una farmacia de turno?","Where's a late-night pharmacy?","De turno = the duty pharmacy open late or overnight."],
+["e7","help","both",1,"s","Me duele el estómago","My stomach hurts","Swap in la cabeza (head), la rodilla (knee)."],
+["e8","help","both",2,"s","Me torcí el tobillo","I've twisted my ankle","","pat"],
+["e9","help","both",1,"s","Llamen a la policía","Call the police","In Chile the police are Carabineros: 133. Ambulance 131."],
+["e10","help","both",2,"s","Soy alérgico a la penicilina","I'm allergic to penicillin","Alérgica for a woman."],
+["e11","help","both",1,"s","Me siento mal","I feel unwell",""],
+
+["l1","slang","CL",1,"h","Al tiro","Right away","Chile. Argentines say al toque."],
+["l2","slang","CL",1,"s","¡Qué bacán!","How cool!","Chile's word for cool. Say it about a view and people will grin."],
+["l3","slang","CL",2,"h","¡Qué fome!","How boring!",""],
+["l4","slang","CL",2,"h","¡Pucha!","Blast! / Damn!","Mild frustration, fine in polite company. Very Chilean."],
+["l5","slang","CL",2,"h","¡Qué cuático!","That's wild! / That's intense!",""],
+["l6","slang","CL",2,"h","Hay harta gente","There are loads of people","Harto = lots."],
+["l7","slang","CL",2,"h","¿Vamos de carrete?","Shall we go out partying?","Carrete = a night out."],
+["l8","slang","CL",3,"h","¿Vamos por un copete?","Fancy a drink?","Copete = an alcoholic drink."],
+["l9","slang","CL",3,"h","Weón","Mate (or idiot)","Chile's most-used word. Between friends, mate. To a stranger, an insult. Recognise it, don't use it."],
+["l10","slang","CL",3,"h","Mi polola","My girlfriend","Pololo = boyfriend. Pololear = to go out with someone."],
+["l11","slang","CL",3,"h","La guagua","The baby","Not a bus, as it is in the Caribbean."],
+["l12","slang","CL",3,"h","Filo","Never mind / whatever",""],
+["l13","slang","AR",1,"h","Che","Hey / mate","Argentina's signature word, as in Che Guevara."],
+["l14","slang","AR",2,"h","Re lindo","Really nice","Re- = very, in front of anything."],
+["l15","slang","AR",3,"h","Boludo","Mate (or idiot)","Argentina's version of weón (Chile's 'mate or idiot'). Same advice."],
+["l16","slang","both",2,"s","Buena onda","Good vibes / nice person","Es muy buena onda = he or she is lovely."],
+["l17","slang","both",2,"s","Un montón","Loads / a lot","Me gustó un montón = I really liked it."],
+].map(([id,cat,reg,lv,dir,es,en,note,pl]) => ({id,cat,reg,lv,dir,es,en,note,pl}));
+
+const CATS = { basics:"Basics", food:"Food & drink", resto:"Restaurants", money:"Paying", transport:"Getting around", driving:"Driving", stay:"Bookings & check-in", outdoors:"Outdoors", shop:"Shopping", people:"Meeting people", help:"Problems", slang:"Slang" };
+const PLACES = { pat:"Patagonia", lagos:"Lake District", valpo:"Valparaíso & Santiago" };
+const CATRANK = {};
+{ const seen = {}; for (const p of P) CATRANK[p.id] = seen[p.cat] = (seen[p.cat] ?? -1) + 1; }
+const BYID = Object.fromEntries(P.map(p => [p.id, p]));
+const INTERVALS = [0, 1, 2, 4, 7, 12];
+const SESSION_REVIEW_CAP = 20;
+const SLOTS = { a: "Nick", b: "Cleo" };
+const DEFAULT_SLOT = "b";
+
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
+  return n;
+};
+const today = () => new Date().toLocaleDateString("en-CA");
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toLocaleDateString("en-CA"); };
+const diffDays = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+function freshState(slot) {
+  return { v: 2, level: slot === "b" ? "confident" : "basic", trip: "2026-12-21", newPerDay: slot === "b" ? 10 : 8, cards: {}, days: {}, streak: 0, lastDay: null, updatedAt: 0 };
+}
+let slot = store.get("sur.slot") || DEFAULT_SLOT;
+let S = Object.assign(freshState(slot), store.get("sur2.state." + slot) || {});
+let db = null, uid = null, writeChain = Promise.resolve(), syncNote = "Saved on this device";
+
+function save() {
+  S.updatedAt = Date.now();
+  store.set("sur2.state." + slot, S);
+  if (db && uid) {
+    const snap = JSON.parse(JSON.stringify(S));
+    writeChain = writeChain.then(() => db.doc(`data/users/${uid}/progress2-${slot}`).set(snap))
+      .then(() => { syncNote = "Synced to your Claude account"; })
+      .catch(() => { syncNote = "Saved on this device (sync unavailable)"; db = null; });
+  }
+}
+
+async function initSync() {
+  try {
+    const [d, u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
+    if (!d || !u) return;
+    const id = await u.id();
+    if (!id) return;
+    const canWrite = await u.can("data.write");
+    if (canWrite === false) { syncNote = "Saved on this device (you can view but not sync here)"; return; }
+    db = d; uid = id;
+    await pullRemote();
+  } catch { db = null; }
+}
+async function pullRemote() {
+  if (!db || !uid) return;
+  const timer = new Promise(r => setTimeout(() => r(null), 10000));
+  try {
+    const snap = await Promise.race([db.doc(`data/users/${uid}/progress2-${slot}`).get(), timer]);
+    const remote = snap && snap.exists ? snap.data() : null;
+    if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) {
+      S = Object.assign(freshState(slot), remote);
+      store.set("sur2.state." + slot, S);
+      syncNote = "Synced to your Claude account";
+      session = null;
+      renderAll();
+    } else {
+      syncNote = "Synced to your Claude account";
+      if (S.updatedAt) save();
+      renderSettings();
+    }
+  } catch { syncNote = "Saved on this device"; }
+}
+
+let esVoices = [], tts = null;
+const VOICE_PREF_KEY = "sur.voice";
+const vlang = v => v.lang.replace("_", "-").toLowerCase();
+const LATAM = ["es-419", "es-us", "es-mx", "es-co", "es-pe", "es-uy"];
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const q = v => (/(premium|enhanced|natural|neural|google)/i.test(v.name) ? 0 : 1) + (/compact/i.test(v.name) ? 1 : 0);
+  esVoices = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => q(a) - q(b));
+  if (!$("#view-ajustes").hidden) renderSettings();
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const voicePref = () => store.get(VOICE_PREF_KEY) || "auto";
+function voiceFor(reg) {
+  const want = reg === "AR" ? "es-ar" : "es-cl";
+  const other = reg === "AR" ? "es-cl" : "es-ar";
+  const pref = voicePref();
+  if (pref === "claude" && tts) return { kind: "claude", lang: reg === "AR" ? "es-AR" : "es-CL" };
+  if (pref !== "auto" && pref !== "claude") { const v = esVoices.find(v => v.voiceURI === pref); if (v) return { kind: "device", v }; }
+  const exact = esVoices.find(v => vlang(v) === want);
+  if (exact) return { kind: "device", v: exact };
+  if (tts) return { kind: "claude", lang: reg === "AR" ? "es-AR" : "es-CL" };
+  const near = esVoices.find(v => vlang(v) === other) || LATAM.map(l => esVoices.find(v => vlang(v) === l)).find(Boolean)
+    || esVoices.find(v => vlang(v) !== "es-es") || esVoices[0];
+  return near ? { kind: "device", v: near } : null;
+}
+function describeVoice(reg) {
+  const c = voiceFor(reg);
+  if (!c) return "none found";
+  if (c.kind === "claude") return "Claude's voice";
+  const exact = vlang(c.v) === (reg === "AR" ? "es-ar" : "es-cl");
+  return `${c.v.name} (${c.v.lang})${exact ? "" : vlang(c.v) === "es-es" ? ", a Spain accent" : ", nearest available"}`;
+}
+function speak(text, reg = "CL", rate = 0.9) {
+  const clean = text.replace(/…/g, "").replace(/\s\/\s/g, ", ");
+  const c = voiceFor(reg);
+  if (!c) return toast("No Spanish voice on this device");
+  if (c.kind === "device") {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.voice = c.v; u.lang = c.v.lang; u.rate = rate;
+    speechSynthesis.speak(u);
+  } else {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    tts.speak(clean, { language: c.lang, rate: Math.max(0.7, rate) }).catch(() => {});
+  }
+}
+const canSpeak = () => esVoices.length > 0 || !!tts;
+const playBtn = (text, label = "Escuchar", reg = "CL") => el("button", { class: "play", type: "button", "aria-label": "Play: " + text, onclick: e => { e.stopPropagation(); speak(text, reg); } },
+  svgIcon(), label);
+const slowBtn = (text, reg) => el("button", { class: "play", type: "button", "aria-label": "Play slowly: " + text, onclick: e => { e.stopPropagation(); speak(text, reg, 0.65); } }, "Más lento");
+function svgIcon() {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", "M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z");
+  s.append(p); return s;
+}
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
+
+function newOrder() {
+  const unseen = P.filter(p => !S.cards[p.id]);
+  const score = p => {
+    return S.level === "confident" ? (p.reg === "both" ? 10 : 0) + (p.lv === 1 ? 5 : 0) : p.lv * 10;
+  };
+  return unseen.slice().sort((a, b) => score(a) - score(b) || CATRANK[a.id] - CATRANK[b.id] || P.indexOf(a) - P.indexOf(b));
+}
+function dayRec(d = today()) { return S.days[d] || (S.days[d] = { n: 0, nw: 0, done: false }); }
+
+let session = null;
+function buildSession(extra = false) {
+  const t = today();
+  const due = Object.entries(S.cards).filter(([, c]) => c.due <= t).sort((a, b) => a[1].due.localeCompare(b[1].due) || a[1].b - b[1].b).map(([id]) => id);
+  const rec = S.days[t] || { nw: 0 };
+  const allowance = extra ? 5 : Math.max(0, S.newPerDay - rec.nw);
+  const fresh = newOrder().slice(0, allowance).map(p => p.id);
+  let reviews = due.slice(0, SESSION_REVIEW_CAP);
+  if (extra && !reviews.length && !fresh.length) reviews = Object.keys(S.cards).sort(() => Math.random() - .5).slice(0, 8);
+  else if (extra && reviews.length < 6) reviews = reviews.concat(Object.keys(S.cards).filter(id => !reviews.includes(id)).sort((a, b) => S.cards[a].b - S.cards[b].b).slice(0, 6 - reviews.length));
+  const q = [];
+  let r = 0, f = 0;
+  while (r < reviews.length || f < fresh.length) {
+    for (let i = 0; i < 2 && r < reviews.length; i++) q.push({ id: reviews[r++], mode: "test" });
+    if (f < fresh.length) q.push({ id: fresh[f++], mode: "intro" });
+  }
+  session = { queue: q, total: q.length, doneCount: 0, revealed: false, extra, day: t };
+}
+function direction(p) {
+  if (S.level === "confident" && p.lv >= 2) return "s";
+  return p.dir;
+}
+function grade(g) {
+  session.revealed = false; session.hint = false;
+  const item = session.queue.shift();
+  const t = today(), c = S.cards[item.id], rec = dayRec(t);
+  rec.n++;
+  if (g === "again") {
+    c.b = 0; c.due = t; c.lapses = (c.lapses || 0) + 1;
+    session.queue.splice(Math.min(3, session.queue.length), 0, { id: item.id, mode: "test" });
+    session.total++;
+  } else if (g === "hard") {
+    c.b = Math.max(1, Math.min(c.b, 2)); c.due = addDays(t, 1);
+  } else {
+    c.b = Math.min(c.b + 1, INTERVALS.length - 1); c.due = addDays(t, INTERVALS[c.b]);
+  }
+  c.seen = (c.seen || 0) + 1;
+  session.doneCount++;
+  finishIfDone();
+  save();
+  renderDrill(); renderStats();
+}
+function introNext() {
+  const item = session.queue.shift(), t = today(), rec = dayRec(t);
+  S.cards[item.id] = { b: 0, due: t, seen: 0, first: t };
+  rec.nw++;
+  session.queue.splice(Math.min(3, session.queue.length), 0, { id: item.id, mode: "test" });
+  session.doneCount++; session.total++;
+  save();
+  renderDrill(); renderStats();
+}
+function finishIfDone() {
+  if (session.queue.length) return;
+  const t = today(), rec = dayRec(t);
+  if (!rec.done) {
+    rec.done = true;
+    S.streak = S.lastDay === addDays(t, -1) ? (S.streak || 0) + 1 : (S.lastDay === t ? S.streak : 1);
+    S.lastDay = t;
+  }
+}
+
+function renderStats() {
+  const t = today();
+  const left = Math.max(0, diffDays(t, S.trip));
+  $("#countdown").replaceChildren(String(left), el("small", { text: left === 1 ? "día" : "días" }));
+  const start = S.days && Object.keys(S.days).length ? Object.keys(S.days).sort()[0] : t;
+  const first = start < t ? start : t;
+  const span = Math.max(diffDays(first, S.trip), 1);
+  const dots = [];
+  for (let i = 0; i < Math.min(span, 60); i++) {
+    const d = addDays(first, i);
+    dots.push(el("i", { class: (S.days[d]?.done ? "done " : "") + (d === t ? "today" : ""), title: d }));
+  }
+  $("#days").replaceChildren(...dots);
+  $("#st-streak").textContent = (S.lastDay === t || S.lastDay === addDays(t, -1)) ? S.streak : 0;
+  const cs = Object.values(S.cards);
+  $("#st-learned").textContent = cs.filter(c => c.b >= 3).length;
+  $("#st-seen").textContent = `${cs.length}/${P.length}`;
+  $("#who").textContent = `${SLOTS[slot]}\u2019s practice`;
+}
+
+function renderDrill() {
+  const box = $("#drill");
+  if (!session) buildSession();
+  const item = session.queue[0];
+  if (!item) return box.replaceChildren(doneView());
+  const p = BYID[item.id];
+  const pct = Math.round(100 * session.doneCount / Math.max(session.total, 1));
+  const chips = el("div", { class: "chips" },
+    item.mode === "intro" ? el("span", { class: "chip new", text: "New phrase" }) : el("span", { class: "chip review", text: "Review" }),
+    p.reg === "AR" ? el("span", { class: "chip ar", text: "Argentina" }) : p.reg === "CL" ? el("span", { class: "chip cl", text: "Chile" }) : el("span", { class: "chip", text: "Both" }),
+    el("span", { class: "chip", text: CATS[p.cat] }));
+  const head = el("div", { class: "card-head" }, chips, el("span", { class: "kbd", text: `${session.queue.length} left` }));
+  const bar = el("div", { class: "progress", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, el("div", { style: `width:${pct}%` }));
+  const note = p.note ? el("div", { class: "note", text: p.note }) : null;
+  let body;
+  if (item.mode === "intro") {
+    body = [
+      el("div", { class: "prompt-kind", text: p.dir === "h" ? "You'll hear this:" : "Learn to say:" }),
+      el("div", { class: "phrase", lang: "es", text: p.es }),
+      el("div", { class: "answer" }, el("div", { class: "tr", text: p.en }), note,
+        el("div", { class: "row" }, canSpeak() ? playBtn(p.es, "Escuchar", p.reg) : null, canSpeak() ? slowBtn(p.es, p.reg) : null, el("span", { class: "spacer" }),
+          el("button", { class: "btn primary", type: "button", id: "next", onclick: introNext, text: "Got it, next" })),
+        el("div", { class: "kbd", text: "It comes back in a few cards to test you." }))
+    ];
+    if (canSpeak()) setTimeout(() => speak(p.es, p.reg), 150);
+  } else {
+    const d = direction(p);
+    const front = d === "h"
+      ? [el("div", { class: "prompt-kind", text: "Someone says to you…" }), el("div", { class: "phrase", lang: "es", text: p.es }), canSpeak() ? el("div", { class: "row" }, playBtn(p.es, "Hear it", p.reg), slowBtn(p.es, p.reg)) : null]
+      : [el("div", { class: "prompt-kind", text: "How do you say this in Spanish?" }), el("div", { class: "phrase en", text: p.en })];
+    if (!session.revealed) {
+      const masked = p.es.split(" ").map((w, i) => i === 0 ? w : w.replace(/[\p{L}]/gu, "_")).join(" ");
+      body = [...front,
+        d === "s" && session.hint ? el("div", { class: "hint", lang: "es", text: masked }) : null,
+        d === "s" && canSpeak() ? el("div", { class: "row" }, playBtn(p.es, "Hear it", p.reg), slowBtn(p.es, p.reg)) : null,
+        el("div", { class: "instr", text: d === "h"
+          ? "This is a review. Work out what it means, then tap Show meaning to check."
+          : "This is a review of a phrase you've met. Say it out loud as best you can, or tap Hear it if you're stuck, then tap Show answer to see it." }),
+        el("span", { class: "spacer" }),
+        el("div", { class: "row" },
+          d === "s" && !session.hint ? el("button", { class: "btn ghost", type: "button", onclick: () => { session.hint = true; renderDrill(); }, text: "Hint" }) : null,
+          el("span", { class: "spacer" }),
+          el("button", { class: "btn primary", type: "button", id: "reveal", onclick: reveal, text: d === "h" ? "Show meaning" : "Show answer" }))];
+      if (d === "h" && canSpeak()) setTimeout(() => speak(p.es, p.reg), 150);
+    } else {
+      const c = S.cards[p.id] || { b: 0 };
+      const nextGood = INTERVALS[Math.min(c.b + 1, INTERVALS.length - 1)];
+      body = [...front, el("div", { class: "answer" },
+        d === "h" ? el("div", { class: "tr", text: p.en }) : el("div", { class: "es", lang: "es", text: p.es }),
+        d === "s" && canSpeak() ? el("div", { class: "row" }, playBtn(p.es, "Escuchar", p.reg), slowBtn(p.es, p.reg)) : null,
+        note,
+        el("div", { class: "grades" },
+          el("button", { type: "button", class: "again", onclick: () => grade("again") }, "Otra vez", el("small", { text: "again soon" })),
+          el("button", { type: "button", class: "hard", onclick: () => grade("hard") }, "Difícil", el("small", { text: "tomorrow" })),
+          el("button", { type: "button", class: "good", onclick: () => grade("good") }, "¡Bien!", el("small", { text: nextGood === 1 ? "in 1 day" : `in ${nextGood} days` }))))];
+    }
+  }
+  box.replaceChildren(el("div", { class: "card" }, head, bar, ...body.filter(Boolean)));
+  const focus = $("#next") || $("#reveal");
+  if (focus && document.activeElement?.closest?.("#drill")) focus.focus();
+}
+function reveal() {
+  session.revealed = true; renderDrill();
+  const p = BYID[session.queue[0].id];
+  if (direction(p) === "s" && canSpeak()) speak(p.es, p.reg);
+}
+
+function doneView() {
+  const t = today();
+  const dueTomorrow = Object.values(S.cards).filter(c => c.due <= addDays(t, 1)).length;
+  const unseen = P.length - Object.keys(S.cards).length;
+  return el("div", { class: "card done-card" },
+    el("div", { class: "label", text: session?.extra ? "Extra round done" : "Today's set done" }),
+    el("h2", { text: "¡Listo por hoy!" }),
+    el("p", { style: "margin:0", text: `${dueTomorrow} cards are due tomorrow. ${unseen ? unseen + " phrases still to learn before the trip." : "You've met every phrase. Keep reviewing."}` }),
+    el("div", { class: "row" },
+      el("button", { class: "btn primary", type: "button", onclick: () => { buildSession(true); renderDrill(); }, text: "5 more minutes" }),
+      el("button", { class: "btn ghost", type: "button", onclick: () => go("charla"), text: "Try a role-play" }),
+      el("button", { class: "btn ghost", type: "button", onclick: () => go("frases"), text: "Browse phrases" })));
+}
+
+document.addEventListener("keydown", e => {
+  if ($("#view-hoy").hidden || e.target.closest("input, textarea, select")) return;
+  const item = session?.queue[0]; if (!item) return;
+  if (e.key === " " || e.key === "Enter") {
+    if (e.target.tagName === "BUTTON" && e.target.closest(".grades")) return;
+    e.preventDefault();
+    if (item.mode === "intro") introNext(); else if (!session.revealed) reveal();
+  } else if (session.revealed && item.mode === "test" && ["1", "2", "3"].includes(e.key)) {
+    grade(["again", "hard", "good"][+e.key - 1]);
+  } else if (e.key.toLowerCase() === "p") speak(BYID[item.id].es, BYID[item.id].reg);
+});
+
+let catFilter = "all";
+function renderCats() {
+  const btn = (k, label) => el("button", { type: "button", "aria-pressed": String(catFilter === k), onclick: () => { catFilter = k; renderCats(); renderBook(); }, text: label });
+  $("#cats").replaceChildren(btn("all", "All"), ...Object.entries(PLACES).map(([k, v]) => btn(k, v)), btn("CL", "Chile only"), btn("AR", "Argentina only"), ...Object.entries(CATS).map(([k, v]) => btn(k, v)));
+}
+function renderBook() {
+  const q = $("#q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const items = P.filter(p => (catFilter === "all" || p.cat === catFilter || p.reg === catFilter || p.pl === catFilter) && (!q || norm(p.es + " " + p.en + " " + p.note).includes(q)));
+  const out = [];
+  let lastCat = null;
+  for (const p of items) {
+    if (p.cat !== lastCat) { out.push(el("div", { class: "cat-h", text: CATS[p.cat] })); lastCat = p.cat; }
+    const c = S.cards[p.id];
+    out.push(el("div", { class: "item" },
+      el("div", { class: "es", lang: "es", text: p.es }),
+      el("div", { class: "side" },
+        el("div", { class: "chips" }, p.reg === "AR" ? el("span", { class: "chip ar", text: "AR" }) : p.reg === "CL" ? el("span", { class: "chip cl", text: "CL" }) : null,
+          p.dir === "h" ? el("span", { class: "chip hear", text: "Hear" }) : null),
+        canSpeak() ? playBtn(p.es, "", p.reg) : null,
+        el("div", { class: "mastery", title: c ? `Level ${c.b} of 5` : "Not learned yet" }, el("div", { style: `width:${c ? (c.b / 5) * 100 : 0}%` }))),
+      el("div", { class: "en", text: p.en }),
+      p.note ? el("div", { class: "nt", text: p.note }) : null));
+  }
+  if (!out.length) out.push(el("div", { class: "item" }, el("div", { class: "en", text: "Nothing matches. Try the English word." })));
+  $("#book").replaceChildren(...out);
+}
+$("#q").addEventListener("input", renderBook);
+
+const SCENARIOS = [
+  { id: "calafate", t: "Dinner in El Calafate", s: "Argentine Patagonia", role: "a waiter at a restaurant in El Calafate, Argentine Patagonia. Recommend cordero patagónico al asador, a Malbec, explain the cubierto on the bill, and ask whether they'll pay in efectivo or with card and in how many cuotas. Use Argentine voseo.", reg: "AR" },
+  { id: "chalten", t: "Checking in at El Chaltén", s: "Argentine Patagonia", role: "the owner of a small hostel in El Chaltén, Argentina, where the travellers have a booking. Find the booking, ask whether it was prepaid or whether they will settle in cash, explain breakfast and the keys, and answer questions about trails (Laguna de los Tres, Laguna Torre), wind and weather. Use Argentine voseo.", reg: "AR" },
+  { id: "border", t: "Crossing into Chile", s: "Bus from El Calafate to Puerto Natales", role: "a Chilean border officer (PDI and SAG) at the Argentina–Chile border post on the bus route from El Calafate to Puerto Natales. Ask for passports, purpose and length of stay, where they're staying, and whether they're carrying fruit, vegetables, meat, cheese or honey, and check the SAG declaration. Polite, brisk, usted.", reg: "CL" },
+  { id: "refugio", t: "Checking in at a refugio", s: "Torres del Paine", role: "a receptionist at a refugio in Torres del Paine, Chile, where the travellers have a booking. Ask for the booking name and their park entry ticket, check their reservation, explain dinner and breakfast times, the trail to the Base de las Torres, the wind, and that fires are forbidden. Chilean Spanish, usted.", reg: "CL" },
+  { id: "car", t: "Collecting the hire car", s: "Lake District", role: "an agent at a car rental desk in Puerto Montt, Chile. The travellers have a booking. Ask for the booking name, licence, passport and card; explain the deposit and insurance; walk round the car with them noting scratches (rayones); explain returning it with a full estanque and which bencina (93 or 95) it takes. Chilean Spanish, usted.", reg: "CL" },
+  { id: "cabana", t: "Arriving at your cabaña", s: "Lake District", role: "the owner of a cabaña near Puerto Varas, Chile, that the travellers booked online. They arrive by car. Greet them, show where to park, hand over the keys, explain the calefón, the wood stove (estufa a leña), the wifi, check-out time, and that you're on WhatsApp. Warm, chatty Chilean Spanish.", reg: "CL" },
+  { id: "valpo", t: "Lunch in Valparaíso", s: "Cerro Alegre", role: "a waiter at a small restaurant on Cerro Alegre, Valparaíso. Offer the menú del día, a chorrillana, pisco sour or Carménère, ask ¿para servir? if relevant, and at the end ask whether to include the propina. Chilean Spanish.", reg: "CL" },
+  { id: "bar", t: "Drinks in Santiago", s: "Chatting with a local", role: "a friendly Santiaguino at a bar in Barrio Italia, Santiago, who strikes up a conversation: where they're from, their route, what they loved, recommendations, maybe suggesting a terremoto. Casual Chilean Spanish with slang (cachái, po, bacán, harto, weón between friends).", reg: "CL" },
+];
+let chat = null, sample = null, dict = null, sampleChecked = false;
+
+function levelBrief() {
+  return S.level === "confident"
+    ? "The learner is an intermediate-to-advanced speaker. Speak naturally at native pace with regional slang, and keep replies to 1-3 sentences."
+    : "The learner is a basic-level beginner. Use short, simple sentences (one or two), common words and present tense. If they write in English, help them say it in Spanish.";
+}
+async function sendChat(text) {
+  if (!sample || chat.busy) return;
+  chat.msgs.push({ who: "me", es: text });
+  chat.busy = true; renderChat();
+  const history = chat.msgs.map(m => (m.who === "me" ? "TRAVELLER: " : "YOU: ") + m.es).join("\n");
+  const prompt = `You are role-playing to help an English-speaking tourist practise Spanish before a trip to Argentina and Chile. You play ${chat.sc.role}
+${levelBrief()}
+Stay in character. Reply only in Spanish as the character. Keep it realistic: the things a real ${chat.sc.reg === "CL" ? "Chilean" : "Argentine"} would actually say.
+
+Conversation so far:
+${history || "(nothing yet: you open the scene)"}
+
+Return JSON only, with these keys:
+"es": your next line in Spanish, in character.
+"en": an English translation of that line.
+"fix": if the traveller's LAST message had a mistake or sounded unnatural for this region, a short correction in English quoting the better Spanish (max 25 words). Otherwise "".
+"done": true if the scene has reached a natural end, else false.`;
+  try {
+    const r = await sample.json(prompt, { modelTier: "default" });
+    if (r && typeof r.es === "string") {
+      if (r.fix && chat.msgs.length) chat.msgs[chat.msgs.length - 1].fix = String(r.fix);
+      chat.msgs.push({ who: "them", es: r.es, en: String(r.en || "") });
+      chat.done = !!r.done;
+      if (canSpeak() && chat.autoSpeak) speak(r.es, chat.sc.reg);
+    }
+  } catch (e) {
+    if (e?.code === "not_granted") { sample = null; toast("Role-play needs permission to ask Claude"); }
+    else if (e?.code === "rate_limited") toast("Claude is busy. Try again in a minute.");
+    else toast("That reply didn't come through. Try again.");
+    if (chat.msgs.at(-1)?.who === "me" && text) { chat.msgs.pop(); chat.draft = text; }
+  }
+  chat.busy = false; renderChat();
+}
+function startScene(sc) {
+  chat = { sc, msgs: [], busy: false, done: false, autoSpeak: true, draft: "" };
+  sendChatOpening();
+}
+async function sendChatOpening() {
+  if (!sample) return;
+  chat.busy = true; renderChat();
+  const prompt = `You are role-playing to help an English-speaking tourist practise Spanish before a trip to Argentina and Chile. You play ${chat.sc.role}
+${levelBrief()}
+Open the scene with your first line, in character, in Spanish.
+Return JSON only: {"es": your line in Spanish, "en": English translation, "fix": "", "done": false}`;
+  try {
+    const r = await sample.json(prompt, { modelTier: "default" });
+    if (r && typeof r.es === "string") { chat.msgs.push({ who: "them", es: r.es, en: String(r.en || "") }); if (canSpeak()) speak(r.es, chat.sc.reg); }
+  } catch (e) {
+    if (e?.code === "not_granted") sample = null;
+    toast(e?.code === "not_granted" ? "Role-play needs permission to ask Claude" : "Couldn't start the scene. Try again.");
+    chat = null;
+  }
+  if (chat) chat.busy = false;
+  renderChat();
+}
+
+function renderChat() {
+  const root = $("#charla");
+  if (!sampleChecked) return root.replaceChildren(el("div", { class: "chat" }, el("div", { class: "typing", text: "Loading role-play…" })));
+  if (!sample) {
+    return root.replaceChildren(el("div", { class: "chat" },
+      el("h3", { text: "Role-play isn't available here" }),
+      el("p", { style: "margin:0", text: "Role-play uses Claude to act as a waiter, driver or local. It only works inside Claude, so it isn't part of this copy. The daily drill and phrasebook work fully." })));
+  }
+  if (!chat) {
+    return root.replaceChildren(
+      el("div", {}, el("div", { class: "label", text: "Charla" }), el("h3", { style: "font-family:var(--display);font-size:1.6rem;text-transform:uppercase", text: "Practise a real situation" }),
+        el("p", { style: "margin:4px 0 0;color:var(--muted)", text: S.level === "confident" ? "Claude plays a local at native speed, with slang, and flags anything that sounds off." : "Claude plays a local, keeps it simple, and corrects you gently. Type in Spanish, or English if you're stuck." })),
+      el("div", { class: "scen" }, ...SCENARIOS.map(sc => el("button", { type: "button", onclick: () => startScene(sc) },
+        el("b", { text: sc.t }), el("span", { text: sc.s }),
+        el("span", {}, el("span", { class: "chip " + (sc.reg === "AR" ? "ar" : "cl"), text: sc.reg === "AR" ? "Argentina" : "Chile" }))))));
+  }
+  const log = el("div", { class: "chat", "aria-live": "polite" },
+    el("div", { class: "row" }, el("b", { text: chat.sc.t }), el("span", { class: "spacer" }),
+      el("button", { class: "btn small ghost", type: "button", onclick: () => { chat = null; renderChat(); }, text: "Change scene" })));
+  for (const m of chat.msgs) {
+    if (m.who === "them") {
+      const tr = el("div", { class: "t", text: m.en, hidden: !m.showEn });
+      log.append(el("div", { class: "msg them" },
+        el("div", { lang: "es", text: m.es }), tr,
+        el("div", { class: "row" },
+          canSpeak() ? playBtn(m.es, "", chat.sc.reg) : null, canSpeak() ? slowBtn(m.es, chat.sc.reg) : null,
+          el("button", { class: "play", type: "button", onclick: () => { m.showEn = !m.showEn; tr.hidden = !m.showEn; }, text: "English" }))));
+    } else {
+      log.append(el("div", { class: "msg me", lang: "es", text: m.es }));
+      if (m.fix) log.append(el("div", { class: "fix", text: "Tip: " + m.fix }));
+    }
+  }
+  if (chat.busy) log.append(el("div", { class: "typing", text: "Escribiendo…" }));
+  if (chat.done) log.append(el("div", { class: "note", text: "Scene finished. Pick another, or keep chatting." }));
+  const ta = el("textarea", { id: "say", rows: 1, placeholder: "Escribe tu respuesta…", lang: "es", "aria-label": "Your reply" });
+  ta.value = chat.draft || "";
+  ta.addEventListener("input", () => { chat.draft = ta.value; });
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
+  const submit = () => { const v = ta.value.trim(); if (!v || chat.busy) return; chat.draft = ""; sendChat(v); };
+  const mic = dict ? el("button", { class: "btn mic", type: "button", "aria-pressed": "false", "aria-label": "Speak your reply", onclick: e => toggleMic(e.currentTarget, ta), text: "Hablar" }) : null;
+  const comp = el("div", { class: "composer" }, ta, mic, el("button", { class: "btn primary", type: "button", disabled: chat.busy, onclick: submit, text: "Enviar" }));
+  log.append(comp);
+  root.replaceChildren(log);
+  if (!chat.busy) ta.focus({ preventScroll: true });
+  comp.scrollIntoView({ block: "nearest" });
+}
+let micOn = false, micOff = [];
+function toggleMic(btn, ta) {
+  if (micOn) { dict.stop().catch(() => {}); return; }
+  micOff.forEach(f => f());
+  const base = ta.value ? ta.value + " " : "";
+  let finals = "";
+  micOff = [
+    dict.onPartial(({ text }) => { ta.value = base + finals + text; }),
+    dict.onFinal(({ text }) => { finals += text + " "; ta.value = base + finals; if (chat) chat.draft = ta.value; }),
+    dict.onState(({ state }) => { micOn = state === "listening" || state === "starting"; btn.setAttribute("aria-pressed", String(micOn)); }),
+  ];
+  dict.start({ language: chat?.sc.reg === "CL" ? "es-CL" : "es-AR" }).catch(e => { if (e?.code === "not_granted") { dict = null; renderChat(); } });
+}
+
+function renderSettings() {
+  const root = $("#settings");
+  const seg = (k, val, title, sub) => el("button", { type: "button", "aria-pressed": String(S[k] === val), onclick: () => { S[k] = val; if (k === "level") S.newPerDay = val === "confident" ? 10 : 8; session = null; save(); renderAll(); } }, title, el("small", { text: sub }));
+  const trip = el("input", { id: "trip", type: "date", value: S.trip });
+  trip.addEventListener("change", () => { if (trip.value) { S.trip = trip.value; save(); renderStats(); } });
+  const npd = el("select", { id: "npd" }, ...[6, 8, 10, 12].map(n => el("option", { value: n, selected: S.newPerDay === n, text: `${n} new phrases a day (about ${Math.round(n * 0.8 + 3)} min)` })));
+  npd.addEventListener("change", () => { S.newPerDay = +npd.value; session = null; save(); renderSettings(); });
+  root.replaceChildren(
+    el("div", { class: "field" }, el("label", { text: "Who's practising?" }),
+      el("div", { class: "seg" }, ...Object.entries(SLOTS).map(([k, n]) =>
+        el("button", { type: "button", "aria-pressed": String(slot === k), onclick: () => { if (k !== slot) switchSlot(k); } }, n, el("small", { text: slot === k ? "Practising now" : "Switch to " + n })))),
+      el("div", { class: "hint", text: "Each of you has your own progress and level." })),
+    el("div", { class: "field" }, el("label", { text: "Spanish level" }),
+      el("div", { class: "seg" }, seg("level", "basic", "Basic", "Simple phrases first, more recognition"), seg("level", "confident", "Confident", "Regional slang first, you produce more"))),
+    el("div", { class: "field" }, el("label", { for: "npd", text: "Daily pace" }), npd,
+      el("div", { class: "hint", text: `${P.length} phrases in total. At this pace you meet them all in ${Math.ceil(P.length / S.newPerDay)} days.` })),
+    el("div", { class: "field" }, el("label", { for: "trip", text: "Flight date" }), trip),
+    audioField(),
+    el("div", { class: "sync", text: syncNote }),
+    el("div", { class: "row" }, el("button", { class: "btn ghost small", type: "button", id: "reset", onclick: confirmReset, text: "Reset this profile's progress" }))
+  );
+}
+function audioField() {
+  const sel = el("select", { id: "voice" },
+    el("option", { value: "auto", text: "Automatic: Chilean or Argentine where possible" }),
+    tts ? el("option", { value: "claude", text: "Claude's voice" }) : null,
+    ...esVoices.map(v => el("option", { value: v.voiceURI, text: `${v.name} (${v.lang})` })));
+  sel.value = [...sel.options].some(o => o.value === voicePref()) ? voicePref() : "auto";
+  sel.addEventListener("change", () => { store.set(VOICE_PREF_KEY, sel.value); renderSettings(); });
+  const missing = !esVoices.some(v => vlang(v) === "es-cl");
+  return el("div", { class: "field" }, el("label", { for: "voice", text: "Voice" }), sel,
+    el("div", { class: "hint", text: `Chile phrases: ${describeVoice("CL")}. Argentina phrases: ${describeVoice("AR")}.` }),
+    canSpeak() ? el("div", { class: "row" }, playBtn("Hola, ¿cómo estái? Ya po, vamos al tiro a la playa.", "Chile", "CL"), playBtn("Che, ¿cómo andás? Dale, nos vemos en la esquina.", "Argentina", "AR")) : null,
+    missing ? el("div", { class: "hint", text: "This device has no Chilean voice. On iPhone or Mac, look under Accessibility › Spoken Content › Voices › Spanish for a Chilean, Argentine or Mexican voice and download the Enhanced one. On Android, install Spanish (United States) in Google's text-to-speech settings: it's Latin American, much closer than Spain's accent. Then reopen this page." }) : null);
+}
+function confirmReset(e) {
+  const b = e.currentTarget;
+  if (b.dataset.armed) { const keep = { level: S.level, trip: S.trip, newPerDay: S.newPerDay }; S = Object.assign(freshState(slot), keep); session = null; save(); renderAll(); toast("Progress reset"); return; }
+  b.dataset.armed = "1"; b.textContent = "Tap again to erase all progress"; b.style.color = "var(--bad)";
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Reset this profile's progress"; b.style.color = ""; } }, 4000);
+}
+function switchSlot(s) {
+  slot = s; store.set("sur.slot", s);
+  S = Object.assign(freshState(s), store.get("sur2.state." + s) || {});
+  session = null; chat = null;
+  renderAll(); toast(`Now practising as ${SLOTS[s]}`);
+  pullRemote();
+}
+
+function go(v) {
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.view === v));
+  for (const m of document.querySelectorAll(".view")) m.hidden = m.id !== "view-" + v;
+  if (v === "frases") renderBook();
+  if (v === "charla") renderChat();
+  if (v === "ajustes") renderSettings();
+  if (v === "hoy") renderDrill();
+  if (location.hash.slice(1) !== v) { try { history.replaceState(null, "", "#" + v); } catch {} }
+  scrollTo({ top: 0 });
+}
+for (const b of document.querySelectorAll(".tabs button")) b.addEventListener("click", () => go(b.dataset.view));
+window.addEventListener("hashchange", () => go(["frases", "charla", "ajustes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy"));
+
+function renderAll() {
+  renderStats(); renderCats();
+  const v = document.querySelector(".tabs [aria-selected=true]").dataset.view;
+  go(v);
+}
+
+renderAll();
+const startView = location.hash.slice(1);
+if (["frases", "charla", "ajustes"].includes(startView)) go(startView);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && session && !session.queue.length && session.day !== today()) { session = null; renderDrill(); renderStats(); } });
+
+initSync();
+(async () => {
+  try { sample = await window.claude?.use?.("sample"); } catch { sample = null; }
+  sampleChecked = true;
+  try { dict = await window.claude?.use?.("dictation"); } catch { dict = null; }
+  if (!$("#view-charla").hidden) renderChat();
+})();
+(async () => {
+  try { tts = await window.claude?.use?.("tts"); } catch { tts = null; }
+  if (tts) { if (!$("#view-ajustes").hidden) renderSettings(); }
+})();
+</script>
+</body></html>
