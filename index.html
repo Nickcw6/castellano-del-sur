@@ -527,7 +527,7 @@ async function pullRemote() {
   } catch { syncNote = "Saved on this device"; }
 }
 
-let esVoices = [], tts = null;
+let esVoices = [], tts = null, ttsSpanish = false;
 const VOICE_PREF_KEY = "sur.voice";
 const vlang = v => v.lang.replace("_", "-").toLowerCase();
 const LATAM = ["es-419", "es-us", "es-mx", "es-co", "es-pe", "es-uy"];
@@ -547,10 +547,11 @@ function voiceFor(reg) {
   if (pref !== "auto" && pref !== "claude") { const v = esVoices.find(v => v.voiceURI === pref); if (v) return { kind: "device", v }; }
   const exact = esVoices.find(v => vlang(v) === want);
   if (exact) return { kind: "device", v: exact };
-  if (tts) return { kind: "claude", lang: reg === "AR" ? "es-AR" : "es-CL" };
+  if (tts && ttsSpanish) return { kind: "claude", lang: reg === "AR" ? "es-AR" : "es-CL" };
   const near = esVoices.find(v => vlang(v) === other) || LATAM.map(l => esVoices.find(v => vlang(v) === l)).find(Boolean)
     || esVoices.find(v => vlang(v) !== "es-es") || esVoices[0];
-  return near ? { kind: "device", v: near } : null;
+  if (near) return { kind: "device", v: near };
+  return tts ? { kind: "claude", lang: reg === "AR" ? "es-AR" : "es-CL" } : null;
 }
 function describeVoice(reg) {
   const c = voiceFor(reg);
@@ -1014,6 +1015,8 @@ initSync();
 })();
 (async () => {
   try { tts = await window.claude?.use?.("tts"); } catch { tts = null; }
+  const langs = tts ? await tts.languages?.().catch(() => undefined) : undefined;
+  ttsSpanish = Array.isArray(langs) && langs.some(l => /^es\b/i.test(l));
   if (tts) { if (!$("#view-ajustes").hidden) renderSettings(); }
 })();
 </script>
