@@ -472,11 +472,16 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 
+function hydrate(slot, raw) {
+  const st = Object.assign(freshState(slot), raw || {});
+  st.cards = Object.fromEntries(Object.entries(st.cards || {}).filter(([id]) => BYID[id]));
+  return st;
+}
 function freshState(slot) {
   return { v: 2, level: slot === "b" ? "confident" : "basic", trip: "2026-12-21", newPerDay: slot === "b" ? 10 : 8, cards: {}, days: {}, streak: 0, lastDay: null, updatedAt: 0 };
 }
 let slot = store.get("sur.slot") || DEFAULT_SLOT;
-let S = Object.assign(freshState(slot), store.get("sur2.state." + slot) || {});
+let S = hydrate(slot, store.get("sur2.state." + slot));
 let db = null, uid = null, writeChain = Promise.resolve(), syncNote = "Saved on this device";
 
 function save() {
@@ -509,7 +514,7 @@ async function pullRemote() {
     const snap = await Promise.race([db.doc(`data/users/${uid}/progress2-${slot}`).get(), timer]);
     const remote = snap && snap.exists ? snap.data() : null;
     if (remote && (remote.updatedAt || 0) > (S.updatedAt || 0)) {
-      S = Object.assign(freshState(slot), remote);
+      S = hydrate(slot, remote);
       store.set("sur2.state." + slot, S);
       syncNote = "Synced to your Claude account";
       session = null;
@@ -970,7 +975,7 @@ function confirmReset(e) {
 }
 function switchSlot(s) {
   slot = s; store.set("sur.slot", s);
-  S = Object.assign(freshState(s), store.get("sur2.state." + s) || {});
+  S = hydrate(s, store.get("sur2.state." + s));
   session = null; chat = null;
   renderAll(); toast(`Now practising as ${SLOTS[s]}`);
   pullRemote();
